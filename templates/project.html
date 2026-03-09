@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predict — LaptopIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0b;
+  --surface: #111114;
+  --surface2: #18181d;
+  --border: rgba(255,255,255,0.08);
+  --amber: #e8a030;
+  --amber-dim: rgba(232,160,48,0.1);
+  --amber-line: rgba(232,160,48,0.22);
+  --cream: #f0ead8;
+  --muted: rgba(240,234,216,0.5);
+  --dimmer: rgba(240,234,216,0.22);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  display:flex; flex-direction:column;
+}
+
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 50% 40% at 80% 10%, rgba(232,160,48,0.1), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 10% 90%, rgba(60,60,160,0.07), transparent 60%);
+  pointer-events:none;
+}
+
+/* NAV */
+header {
+  position:relative; z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 22px 56px;
+  border-bottom: 1px solid var(--amber-line);
+}
+
+.logo {
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none;
+}
+
+.logo-mark {
+  width:36px; height:36px;
+  border: 1.5px solid var(--amber);
+  border-radius:7px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+}
+
+.logo-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem; font-weight:600;
+  color:var(--cream);
+}
+
+nav { display:flex; gap:4px; }
+nav a {
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.8rem; letter-spacing:.08em; text-transform:uppercase;
+  padding:7px 16px; border-radius:6px;
+  transition: color .2s, background .2s;
+}
+nav a:hover { color:var(--cream); background:rgba(255,255,255,0.04); }
+nav a.active { color:var(--amber); }
+
+/* PAGE TITLE */
+.page-header {
+  position:relative; z-index:5;
+  text-align:center;
+  padding: 52px 40px 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header .eyebrow {
+  font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+  color: var(--amber); margin-bottom:14px;
+}
+
+.page-header h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:300; line-height:1.1;
+}
+
+.page-header h1 em { font-style:italic; color:var(--amber); }
+
+.page-header p {
+  margin-top:12px; color:var(--muted);
+  font-size:.88rem; font-weight:300; line-height:1.7;
+}
+
+/* FORM AREA */
+main {
+  flex:1; position:relative; z-index:5;
+  display:flex; justify-content:center;
+  padding: 48px 40px 64px;
+}
+
+.form-wrap {
+  width:100%; max-width:960px;
+}
+
+.form-section {
+  margin-bottom:36px;
+}
+
+.section-label {
+  font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--amber); margin-bottom:18px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:10px;
+}
+
+.section-label::after {
+  content:''; flex:1; height:1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:16px;
+}
+
+.form-group { display:flex; flex-direction:column; gap:7px; }
+
+label {
+  font-size:.75rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:500;
+}
+
+input, select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  padding: 11px 14px;
+  border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.88rem;
+  font-weight:300;
+  outline:none;
+  transition: border-color .2s, background .2s;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor:pointer;
+}
+
+input:focus, select:focus {
+  border-color: var(--amber);
+  background: rgba(232,160,48,0.06);
+}
+
+input::placeholder { color:var(--dimmer); }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right:36px;
+}
+
+/* SUBMIT */
+.submit-row {
+  display:flex; justify-content:center; align-items:center;
+  gap:16px; margin-top:44px;
+}
+
+.btn-predict {
+  background: var(--amber);
+  color: var(--bg);
+  border:none;
+  padding: 16px 52px;
+  border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.95rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  cursor:pointer;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.btn-predict:hover {
+  background:#f0b040;
+  transform:translateY(-2px);
+  box-shadow: 0 12px 32px rgba(232,160,48,0.25);
+}
+
+/* RESULT */
+.result-card {
+  margin-top:36px;
+  background: linear-gradient(135deg, rgba(232,160,48,0.12), rgba(232,160,48,0.04));
+  border: 1px solid var(--amber-line);
+  border-radius:14px;
+  padding:36px;
+  text-align:center;
+  animation: resultIn .6s ease;
+}
+
+@keyframes resultIn {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.result-label {
+  font-size:.7rem; letter-spacing:.18em; text-transform:uppercase;
+  color: var(--amber); margin-bottom:10px;
+}
+
+.result-value {
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem; font-weight:600;
+  color: var(--cream);
+}
+
+/* FOOTER */
+footer {
+  position:relative; z-index:5;
+  border-top: 1px solid var(--border);
+  padding:18px 56px;
+  display:flex; justify-content:space-between;
+  color:var(--dimmer); font-size:.76rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:800px) {
+  .form-grid { grid-template-columns:repeat(2,1fr); }
+  header { padding:16px 20px; }
+  main { padding:32px 20px 48px; }
+  footer { padding:16px 20px; flex-direction:column; gap:4px; }
+}
+@media(max-width:540px) {
+  .form-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">
+    <div class="logo-mark">💻</div>
+    <div class="logo-name">LaptopIQ</div>
+  </a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/predict" class="active">Predict</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<div class="page-header">
+  <div class="eyebrow">AI-Powered Estimator</div>
+  <h1>Laptop <em>Price</em> Prediction</h1>
+  <p>Fill in the specifications below and our ML model will estimate the market price instantly.</p>
+</div>
+
+<main>
+  <div class="form-wrap">
+    <form action="{{ url_for('predict') }}" method="post">
+
+      <!-- BRAND & PROCESSOR -->
+      <div class="form-section">
+        <div class="section-label">Brand &amp; Processor</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Brand</label>
+            <select name="brand" required>
+              <option>ASUS</option><option>Lenovo</option><option>acer</option>
+              <option>Avita</option><option>HP</option><option>DELL</option>
+              <option>MSI</option><option>APPLE</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Processor Brand</label>
+            <select name="processor_brand" required>
+              <option>Intel</option><option>AMD</option><option>M1</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Processor Name</label>
+            <select name="processor_name" required>
+              <option>Core i3</option><option>Core i5</option><option>Core i7</option>
+              <option>Core i9</option><option>Celeron Dual</option><option>Pentium Quad</option>
+              <option>Ryzen 3</option><option>Ryzen 5</option><option>Ryzen 7</option>
+              <option>Ryzen 9</option><option>M1</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Processor Generation</label>
+            <select name="processor_gnrtn" required>
+              <option>10th</option><option>11th</option><option>12th</option>
+              <option>9th</option><option>8th</option><option>7th</option>
+              <option>4th</option><option>Not Available</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MEMORY & STORAGE -->
+      <div class="form-section">
+        <div class="section-label">Memory &amp; Storage</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>RAM</label>
+            <select name="ram_gb">
+              <option>4 GB</option><option>8 GB</option><option>16 GB</option><option>32 GB</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>RAM Type</label>
+            <select name="ram_type">
+              <option>DDR4</option><option>LPDDR4</option><option>LPDDR4X</option>
+              <option>DDR5</option><option>DDR3</option><option>LPDDR3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>SSD Storage</label>
+            <select name="ssd">
+              <option>0 GB</option><option>128 GB</option><option>256 GB</option>
+              <option>512 GB</option><option>1024 GB</option><option>2048 GB</option><option>3072 GB</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>HDD Storage</label>
+            <select name="hdd">
+              <option>0 GB</option><option>512 GB</option><option>1024 GB</option><option>2048 GB</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SOFTWARE & WARRANTY -->
+      <div class="form-section">
+        <div class="section-label">Software &amp; Warranty</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Operating System</label>
+            <select name="os">
+              <option>Windows</option><option>DOS</option><option>Mac</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>OS Bit</label>
+            <select name="os_bit">
+              <option>64-bit</option><option>32-bit</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Warranty</label>
+            <select name="warranty">
+              <option>No warranty</option><option>1 year</option>
+              <option>2 years</option><option>3 years</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>MS Office Included</label>
+            <select name="msoffice">
+              <option>Yes</option><option>No</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RATINGS -->
+      <div class="form-section">
+        <div class="section-label">Ratings &amp; Reviews</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Rating</label>
+            <select name="rating">
+              <option>1 star</option><option>2 stars</option><option>3 stars</option>
+              <option>4 stars</option><option>5 stars</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Number of Ratings</label>
+            <input type="number" name="num_ratings" placeholder="e.g. 1250" required>
+          </div>
+
+          <div class="form-group">
+            <label>Number of Reviews</label>
+            <input type="number" name="num_reviews" placeholder="e.g. 340" required>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-predict">Predict Price →</button>
+      </div>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result-card">
+      <div class="result-label">Estimated Market Price</div>
+      <div class="result-value">{{ prediction }}</div>
+    </div>
+    {% endif %}
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 LaptopIQ — Machine Learning Project</span>
+  <span>Laptop Price Prediction System 💻</span>
+</footer>
+
+</body>
+</html>

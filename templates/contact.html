@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — LaptopIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0a0b; --surface:#111114; --surface2:#18181d;
+  --amber:#e8a030; --amber-dim:rgba(232,160,48,0.1); --amber-line:rgba(232,160,48,0.22);
+  --cream:#f0ead8; --muted:rgba(240,234,216,0.5); --dimmer:rgba(240,234,216,0.2);
+  --border:rgba(255,255,255,0.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+body{background:var(--bg);color:var(--cream);font-family:'Space Grotesk',sans-serif;min-height:100vh;display:flex;flex-direction:column;}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 90% 20%,rgba(232,160,48,0.1),transparent 60%),
+    radial-gradient(ellipse 40% 50% at 10% 80%,rgba(80,60,180,0.07),transparent 60%);
+  pointer-events:none;
+}
+
+header{
+  position:relative;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 56px;
+  border-bottom:1px solid var(--amber-line);
+}
+
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;border:1.5px solid var(--amber);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--cream);}
+
+nav{display:flex;gap:4px;}
+nav a{text-decoration:none;color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 16px;border-radius:6px;transition:color .2s,background .2s;}
+nav a:hover{color:var(--cream);background:rgba(255,255,255,0.04);}
+nav a.active{color:var(--amber);}
+
+/* PAGE TITLE */
+.page-title{
+  position:relative;z-index:5;
+  padding:64px 64px 48px;
+  border-bottom:1px solid var(--border);
+}
+
+.eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;}
+
+.page-title h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;line-height:1;
+}
+
+.page-title h1 em{font-style:italic;color:var(--amber);}
+.page-title p{margin-top:16px;color:var(--muted);font-size:.9rem;font-weight:300;max-width:420px;line-height:1.7;}
+
+/* CONTACT LAYOUT */
+main{
+  flex:1;position:relative;z-index:5;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+
+/* CARD SIDE */
+.card-side{
+  padding:64px;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+.contact-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:44px;
+  position:relative;overflow:hidden;
+  animation:cardIn .8s .2s ease both;
+}
+
+.contact-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--amber),transparent);
+}
+
+.contact-card::after{
+  content:'';
+  position:absolute;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(232,160,48,0.08),transparent 70%);
+  top:-60px;right:-60px;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.avatar{
+  width:72px;height:72px;
+  background:linear-gradient(135deg,rgba(232,160,48,0.25),rgba(232,160,48,0.08));
+  border:1.5px solid var(--amber-line);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;
+  margin-bottom:24px;
+}
+
+.contact-card h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:600;
+  margin-bottom:6px;
+}
+
+.contact-role{
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:20px;
+}
+
+.contact-bio{
+  font-size:.86rem;color:var(--muted);line-height:1.7;font-weight:300;
+  padding-bottom:24px;margin-bottom:24px;
+  border-bottom:1px solid var(--border);
+}
+
+.contact-items{display:flex;flex-direction:column;gap:14px;}
+
+.contact-item{
+  display:flex;align-items:center;gap:14px;
+}
+
+.contact-icon{
+  width:36px;height:36px;flex-shrink:0;
+  background:var(--amber-dim);
+  border:1px solid var(--amber-line);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;
+}
+
+.contact-detail{display:flex;flex-direction:column;gap:2px;}
+.contact-detail span:first-child{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);}
+.contact-detail span:last-child{font-size:.88rem;color:var(--cream);font-weight:400;}
+
+/* INFO SIDE */
+.info-side{
+  padding:64px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:48px;
+}
+
+.info-block{animation:cardIn .8s .4s ease both;}
+
+.info-block h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;
+  margin-bottom:14px;
+}
+
+.info-block p{font-size:.86rem;color:var(--muted);line-height:1.75;font-weight:300;}
+
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+
+.tag{
+  background:var(--amber-dim);
+  border:1px solid var(--amber-line);
+  color:var(--amber);
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 14px;border-radius:100px;
+}
+
+.divider{width:100%;height:1px;background:var(--border);}
+
+footer{
+  position:relative;z-index:5;
+  border-top:1px solid var(--border);
+  padding:18px 56px;
+  display:flex;justify-content:space-between;
+  color:var(--dimmer);font-size:.76rem;
+}
+
+@media(max-width:900px){
+  main{grid-template-columns:1fr;}
+  .card-side{border-right:none;border-bottom:1px solid var(--border);padding:48px 32px;}
+  .info-side{padding:48px 32px;}
+  .page-title{padding:48px 32px 36px;}
+  header{padding:16px 20px;}
+  footer{padding:16px 20px;flex-direction:column;gap:4px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">
+    <div class="logo-mark">💻</div>
+    <div class="logo-name">LaptopIQ</div>
+  </a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/predict">Predict</a>
+    <a href="/about">About</a>
+    <a href="/contact" class="active">Contact</a>
+  </nav>
+</header>
+
+<div class="page-title">
+  <div class="eyebrow">Get In Touch</div>
+  <h1>Meet the <em>Developer</em></h1>
+  <p>Questions, feedback, or collaboration? Reach out directly.</p>
+</div>
+
+<main>
+  <div class="card-side">
+    <div class="contact-card">
+      <div class="avatar">👨‍💻</div>
+      <h2>Bhavesh Jangid</h2>
+      <div class="contact-role">ML Developer · Web Developer · Data Scientist</div>
+      <p class="contact-bio">
+        Specialized in building predictive models and integrating machine learning 
+        algorithms into production web applications. Passionate about data-driven 
+        solutions and intelligent interfaces.
+      </p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail">
+            <span>Phone</span>
+            <span>9785358256</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail">
+            <span>Email</span>
+            <span>bhaveshjangid309@gmail.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <span>Location</span>
+            <span>India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-side">
+    <div class="info-block">
+      <h3>Areas of Expertise</h3>
+      <p>Building end-to-end machine learning pipelines and deploying them as interactive web applications — from data preprocessing to production deployment.</p>
+      <div class="tag-list">
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Data Science</span>
+        <span class="tag">Frontend Dev</span>
+        <span class="tag">Regression Models</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="info-block">
+      <h3>About this Project</h3>
+      <p>
+        LaptopIQ is a machine learning project that demonstrates how regression 
+        algorithms can be applied to real-world pricing datasets. The model was 
+        trained on 800+ laptop configurations and achieves 96% accuracy.
+      </p>
+      <p style="margin-top:12px;">
+        Built with Python, scikit-learn, Flask, and a fully custom frontend. 
+        Developed by Bhavesh Jangid &amp; Neelesh Jain.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 LaptopIQ — Developed by Bhavesh Jangid &amp; Neelesh Jain</span>
+  <span>Machine Learning Project 💻</span>
+</footer>
+
+</body>
+</html>
